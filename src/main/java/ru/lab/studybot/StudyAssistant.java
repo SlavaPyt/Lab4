@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
+/** Содержит команды и правила работы учебного бота. */
 public final class StudyAssistant {
     private static final int MAX_TASK_LENGTH = 200;
     private static final int MAX_TASKS_IN_REPLY = 10;
@@ -18,6 +19,7 @@ public final class StudyAssistant {
         this.tasks = tasks;
     }
 
+    /** Обрабатывает сообщение чата и возвращает текст ответа. */
     public String handleMessage(long chatId, String message) throws IOException {
         if (message == null || message.isBlank()) {
             return "Я понимаю только текстовые сообщения. Напишите /help.";

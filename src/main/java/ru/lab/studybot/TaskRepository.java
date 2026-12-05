@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/** Хранит задачи каждого чата в локальном JSON-файле. */
 public final class TaskRepository {
     private static final TypeReference<Map<String, List<TaskItem>>> TASKS_TYPE =
             new TypeReference<>() {};
@@ -27,16 +28,19 @@ public final class TaskRepository {
         load();
     }
 
+    /** Возвращает неизменяемую копию списка задач чата. */
     public List<TaskItem> list(long chatId) {
         return List.copyOf(tasksByChat.getOrDefault(key(chatId), List.of()));
     }
 
+    /** Добавляет задачу и сохраняет изменения на диск. */
     public void add(long chatId, String text) throws IOException {
         tasksByChat.computeIfAbsent(key(chatId), ignored -> new ArrayList<>())
                 .add(new TaskItem(text, false));
         save();
     }
 
+    /** Отмечает задачу по индексу как выполненную. */
     public void markCompleted(long chatId, int index) throws IOException {
         List<TaskItem> tasks = tasksByChat.get(key(chatId));
         TaskItem task = tasks.get(index);
@@ -44,6 +48,7 @@ public final class TaskRepository {
         save();
     }
 
+    /** Удаляет выполненные задачи и возвращает их количество. */
     public int clearCompleted(long chatId) throws IOException {
         List<TaskItem> tasks = tasksByChat.get(key(chatId));
         if (tasks == null) {

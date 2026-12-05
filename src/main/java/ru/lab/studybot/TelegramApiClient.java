@@ -13,6 +13,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Выполняет HTTP-запросы к Telegram Bot API. */
 public final class TelegramApiClient {
     private final String token;
     private final ObjectMapper mapper;
@@ -32,6 +33,7 @@ public final class TelegramApiClient {
         call("deleteWebhook", parameters, 15);
     }
 
+    /** Получает новые сообщения методом long polling. */
     public List<JsonNode> getUpdates(Long offset, int timeoutSeconds)
             throws IOException, InterruptedException {
         ObjectNode parameters = mapper.createObjectNode();
@@ -49,6 +51,7 @@ public final class TelegramApiClient {
         return updates;
     }
 
+    /** Отправляет текстовый ответ в указанный чат. */
     public void sendMessage(long chatId, String text)
             throws IOException, InterruptedException {
         ObjectNode parameters = mapper.createObjectNode();
