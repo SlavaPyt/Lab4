@@ -1,0 +1,6 @@
+.env
+data/tasks.json
+data/tasks.json.tmp
+target/
+.DS_Store
+.vscode/.DS_Store
