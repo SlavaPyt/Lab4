@@ -2,6 +2,7 @@ package ru.lab.studybot;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
@@ -57,7 +58,27 @@ public final class TelegramApiClient {
         ObjectNode parameters = mapper.createObjectNode();
         parameters.put("chat_id", chatId);
         parameters.put("text", text);
+        parameters.set("reply_markup", replyKeyboard());
         call("sendMessage", parameters, 15);
+    }
+
+    private ObjectNode replyKeyboard() {
+        ObjectNode markup = mapper.createObjectNode();
+        ArrayNode rows = markup.putArray("keyboard");
+        addButtons(rows, "📅 Сегодня", "❓ Помощь");
+        addButtons(rows, "➕ Добавить задачу", "📋 Мои задачи");
+        addButtons(rows, "✅ Выполнить задачу", "🧹 Удалить выполненные");
+        markup.put("resize_keyboard", true);
+        markup.put("is_persistent", true);
+        markup.put("input_field_placeholder", "Выберите действие");
+        return markup;
+    }
+
+    private void addButtons(ArrayNode rows, String... labels) {
+        ArrayNode row = rows.addArray();
+        for (String label : labels) {
+            row.addObject().put("text", label);
+        }
     }
 
     private JsonNode call(String method, ObjectNode parameters, int timeoutSeconds)
