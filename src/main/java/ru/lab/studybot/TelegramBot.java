@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.util.List;
 
-/** Связывает Telegram API с обработчиком команд. */
 public final class TelegramBot {
     private static final int LONG_POLL_SECONDS = 30;
 
@@ -17,7 +16,6 @@ public final class TelegramBot {
         this.assistant = assistant;
     }
 
-    /** Запускает цикл получения и обработки сообщений. */
     public void run() {
         System.out.println("Бот запущен. Для остановки нажмите Ctrl+C.");
         try {
@@ -41,8 +39,13 @@ public final class TelegramBot {
                     }
                     handleUpdate(update);
                 }
-            } catch (IOException | TelegramApiClient.TelegramApiException exception) {
-                System.err.println("Ошибка связи с Telegram. Повтор через 3 секунды.");
+            } catch (TelegramApiClient.TelegramApiException exception) {
+                System.err.println("Ошибка Telegram API: " + exception.getMessage()
+                        + ". Повтор через 3 секунды.");
+                pauseBeforeRetry();
+            } catch (IOException exception) {
+                System.err.println("Ошибка связи с Telegram (" + exception.getClass().getSimpleName()
+                        + "). Повтор через 3 секунды.");
                 pauseBeforeRetry();
             } catch (InterruptedException exception) {
                 Thread.currentThread().interrupt();
