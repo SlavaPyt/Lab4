@@ -6,14 +6,14 @@
       "name": "Запустить Telegram-бота",
       "request": "launch",
       "mainClass": "ru.lab.studybot.Main",
-      "projectName": "telegram-study-bot"
+      "projectName": "ru.lab-telegram-study-bot"
     },
     {
       "type": "java",
       "name": "Запустить демо без Telegram",
       "request": "launch",
       "mainClass": "ru.lab.studybot.Main",
-      "projectName": "telegram-study-bot",
+      "projectName": "ru.lab-telegram-study-bot",
       "args": "--demo"
     }
   ]
